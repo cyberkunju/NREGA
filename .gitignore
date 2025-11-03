@@ -1,0 +1,197 @@
+# ============================================
+# MGNREGA Report Card System - .gitignore
+# ============================================
+
+# ============================================
+# Environment & Secrets
+# ============================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# ============================================
+# Dependencies
+# ============================================
+node_modules/
+jspm_packages/
+bower_components/
+vendor/
+
+# ============================================
+# Build Outputs
+# ============================================
+build/
+dist/
+out/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+.vuepress/dist/
+
+# Frontend specific
+frontend/build/
+frontend/dist/
+
+# Backend specific
+backend/build/
+backend/dist/
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# Runtime logs
+combined.log
+error.log
+access.log
+pm2.log
+
+# ============================================
+# Testing & Coverage
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+.jest/
+test-results/
+junit.xml
+
+# ============================================
+# OS Files
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+*.kiro
+
+# ============================================
+# IDE & Editors
+# ============================================
+.vscode/
+.idea/
+.kiro
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*.swn
+*~
+.project
+.classpath
+.settings/
+.metadata/
+*.iml
+*.ipr
+*.iws
+
+# ============================================
+# Docker
+# ============================================
+.dockerignore.bak
+docker-compose.override.yml
+
+# ============================================
+# Database
+# ============================================
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+pgdata/
+postgres-data/
+backup/
+*.dump
+
+# ============================================
+# Temporary Files
+# ============================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+.cache/
+tmp/
+temp/
+
+# ============================================
+# Package Manager
+# ============================================
+package-lock.json.bak
+yarn.lock.bak
+pnpm-lock.yaml.bak
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ============================================
+# Deployment & CI/CD
+# ============================================
+.terraform/
+*.tfstate
+*.tfstate.backup
+.ansible/
+deployment-logs/
+
+# ============================================
+# Cleanup Scripts Output
+# ============================================
+CLEANUP-PLAN.md
+CLEANUP-SCRIPT.ps1
+
+# ============================================
+# Scripts Folder (Deployment/Setup)
+# ============================================
+scripts/
+
+# ============================================
+# Miscellaneous
+# ============================================
+.eslintcache
+.stylelintcache
+.npm/
+.node_repl_history
+.yarn-integrity
+.pnp.*
+
+# Service worker
+service-worker.js.map
+
+# ============================================
+# Project Specific
+# ============================================
+# Keep .env.example for reference
+!.env.example
+
+# Keep docker-compose files
+!docker-compose.yml
+!docker-compose.prod.yml

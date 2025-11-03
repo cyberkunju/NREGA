@@ -1,0 +1,152 @@
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh; /* Dynamic viewport height for mobile browsers */
+  overflow: hidden;
+  /* CRITICAL: Allow pinch zoom and pan gestures on map */
+  touch-action: pan-x pan-y pinch-zoom;
+  
+  /* Prevent border/cropping issues from scaled children */
+  transform: translateZ(0);
+  isolation: isolate;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+  /* CRITICAL: Allow all touch interactions including pinch zoom */
+  touch-action: pan-x pan-y pinch-zoom;
+  
+  /* Remove transform from map itself to prevent cropping */
+  /* Map scaling handled by MapLibre zoom controls instead */
+}
+
+.map-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  z-index: 1000;
+  max-width: 90%;
+}
+
+.map-error p {
+  color: #e74c3c;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.map-error button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  min-height: 44px; /* iOS touch target minimum */
+  min-width: 120px;
+}
+
+.map-error button:hover {
+  background: #2980b9;
+}
+
+/* MapLibre GL overrides */
+.maplibregl-ctrl-bottom-right {
+  bottom: 20px !important;
+  right: 10px !important;
+  
+  /* Basic rendering */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Apply zoom compensation only on desktop */
+@media (min-width: 1025px) {
+  .maplibregl-ctrl-bottom-right {
+    transform: scale(var(--base-scale, 1)) translateZ(0);
+    transform-origin: bottom right;
+  }
+}
+
+.maplibregl-ctrl-top-right {
+  top: 80px !important;
+  right: 10px !important;
+  
+  /* Basic rendering */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Apply zoom compensation only on desktop */
+@media (min-width: 1025px) {
+  .maplibregl-ctrl-top-right {
+    transform: scale(var(--base-scale, 1)) translateZ(0);
+    transform-origin: top right;
+  }
+}
+
+/* Attribution styling */
+.maplibregl-ctrl-attrib {
+  display: none !important;
+}
+
+/* Language Switcher Positioning */
+.map-wrapper .language-switcher {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30; /* Higher z-index to stay on top */
+}
+
+/* Mobile Optimizations - Full screen with FAB */
+@media (max-width: 768px) {
+  .map-wrapper .language-switcher {
+    top: 16px;
+    right: 16px;
+    z-index: 30;
+  }
+  
+  .maplibregl-ctrl-top-right {
+    top: 80px !important;
+    right: 12px !important;
+  }
+  
+  .maplibregl-ctrl-bottom-right {
+    bottom: 90px !important;
+    right: 12px !important;
+  }
+  
+  .map-error {
+    padding: 1.5rem;
+    max-width: 85%;
+  }
+  
+  .map-error button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-wrapper .language-switcher {
+    top: 8px;
+    right: 6px;
+  }
+  
+  .maplibregl-ctrl-top-right {
+    top: 60px !important;
+    right: 6px !important;
+  }
+  
+  .maplibregl-ctrl-bottom-right {
+    bottom: 55px !important;
+    right: 6px !important;
+  }
+}

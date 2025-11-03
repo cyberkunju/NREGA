@@ -1,0 +1,42 @@
+# Node modules
+node_modules
+npm-debug.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Git
+.git
+.gitignore
+
+# Documentation
+*.md
+docs/
+Enhancement/
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+build
+dist
+*.log
+
+# Test files
+*.test.js
+__tests__
+coverage
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
