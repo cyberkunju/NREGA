@@ -1,6 +1,6 @@
 # MGNREGA Report
 
-www.mgnrega.cyberkunju.dev
+https://mgnrega.cyberkunju.dev
 
 Web application for visualizing performance data of India's Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA) program across 740+ districts.
 
